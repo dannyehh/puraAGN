@@ -1,2 +1,7 @@
 # Folder kerja tool Impeccable (lokal, jangan di-commit)
 .impeccable/
+
+# File sistem operasi
+Thumbs.db
+desktop.ini
+.DS_Store

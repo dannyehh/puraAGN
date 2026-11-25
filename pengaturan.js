@@ -1,5 +1,5 @@
 /* =====================================================================
-   PENGATURAN WEBSITE (dipakai semua halaman)
+   PENGATURAN WEBSITE — file ini boleh diubah oleh tim (dipakai semua halaman)
    ---------------------------------------------------------------------
    Ubah teks di antara tanda kutip "...", lalu simpan dan muat ulang
    halaman. Jangan menghapus tanda kutip, koma, atau tanda kurung.

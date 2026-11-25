@@ -1,6 +1,6 @@
 /* =====================================================================
    KODE PROGRAM WEBSITE (tidak perlu diubah)
-   Data yang bisa diubah ada di js/data.js.
+   Data yang bisa diubah ada di pengaturan.js (folder utama situs).
    Setiap bagian hanya berjalan bila elemennya ada di halaman tersebut.
    ===================================================================== */
 (function () {

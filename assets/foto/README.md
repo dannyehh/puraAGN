@@ -10,7 +10,7 @@ Aturan (lihat CLAUDE.md):
 
 | Nama file | Tampil di |
 |---|---|
-| hero.webp | Latar banner semua halaman (isi `fotoHero` di `js/data.js`) |
+| hero.webp | Latar banner semua halaman (isi `fotoHero` di `pengaturan.js`) |
 | keunikan-arsitektur.webp | tentang.html, Keunikan: Arsitektur bergaya Bali |
 | keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian |
 | keunikan-toleransi.webp | tentang.html, Keunikan: Ruang toleransi |
