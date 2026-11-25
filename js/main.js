@@ -1,6 +1,6 @@
 /* =====================================================================
    KODE PROGRAM WEBSITE (tidak perlu diubah)
-   Data yang bisa diubah ada di assets/data.js.
+   Data yang bisa diubah ada di js/data.js.
    Setiap bagian hanya berjalan bila elemennya ada di halaman tersebut.
    ===================================================================== */
 (function () {
@@ -13,12 +13,10 @@
   const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CFG = typeof CONFIG === "object" && CONFIG ? CONFIG : {};
   const DATA_KALENDER = typeof KALENDER !== "undefined" && Array.isArray(KALENDER) ? KALENDER : [];
-  const PURA = Array.isArray(CFG.direktori) ? CFG.direktori : [];
-  const puraById = id => PURA.find(p => p.id === id);
   const mapsSearch = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
   /* ---------- Tautan lama (versi satu halaman) diarahkan ke halaman baru ---------- */
-  const HALAMAN_LAMA = { tentang: "tentang.html", sejarah: "sejarah.html", panduan: "panduan.html", direktori: "direktori.html", kalender: "kalender.html", kontak: "lokasi.html", lokasi: "lokasi.html", rencana: "lokasi.html#rencana" };
+  const HALAMAN_LAMA = { tentang: "tentang.html", sejarah: "sejarah.html", panduan: "panduan.html", kalender: "kalender.html", kontak: "lokasi.html", lokasi: "lokasi.html", rencana: "lokasi.html#rencana" };
   const hashLama = location.hash.slice(1);
   if (Object.prototype.hasOwnProperty.call(HALAMAN_LAMA, hashLama) && !document.getElementById(hashLama)) {
     location.replace(HALAMAN_LAMA[hashLama]);
@@ -70,47 +68,12 @@
   const email = String(C.email || "").trim();
   const arah = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(qPeta);
 
-  /* ---------- Direktori pura ---------- */
-  function initDirektori() {
-    const renderPura = q => {
-      const kata = (q || "").toLowerCase().trim();
-      const hasil = PURA.filter(p => !kata || [p.nama, p.alamat, p.kegiatan, p.keterangan].some(x => String(x || "").toLowerCase().includes(kata)));
-      $("#daftar-pura").innerHTML = hasil.length ? hasil.map(p => `
-        <article class="card pura-card${p.utama ? " utama" : ""}">
-          ${!isEmpty(p.foto) ? `<figure class="media"><img src="${esc(p.foto)}" alt="${esc("Foto " + p.nama)}" width="1200" height="800" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></figure>` : ""}
-          ${p.utama ? `<span class="tag">Pura terbesar di Kota Semarang</span>` : ""}
-          <h2>${esc(p.nama)}</h2>
-          <dl>
-            ${!isEmpty(p.alamat) ? `<div><dt>Alamat</dt><dd>${esc(p.alamat)}</dd></div>` : ""}
-            ${!isEmpty(p.kegiatan) ? `<div><dt>Kegiatan utama</dt><dd>${esc(p.kegiatan)}</dd></div>` : ""}
-            ${!isEmpty(p.keterangan) ? `<div><dt>Keterangan</dt><dd>${esc(p.keterangan)}</dd></div>` : ""}
-          </dl>
-          <div class="actions">
-            <a class="btn btn-maroon btn-sm" href="${mapsSearch(p.kataKunciPeta || (p.nama + " Semarang"))}" target="_blank" rel="noopener noreferrer">${icon("i-pin")}Buka di Google Maps<span class="visually-hidden"> — ${esc(p.nama)} (tab baru)</span></a>
-            ${!isEmpty(p.situs) ? `<a class="btn btn-outline btn-sm" href="${esc(p.situs)}" target="_blank" rel="noopener noreferrer">${icon("i-globe")}Situs web<span class="visually-hidden"> ${esc(p.nama)} (tab baru)</span></a>` : ""}
-          </div>
-        </article>`).join("") : `<p class="empty">Tidak ada pura yang sesuai dengan kata kunci “${esc(q)}”. Silakan coba kata kunci lain.</p>`;
-      $("#jumlah-pura").textContent = kata ? `${hasil.length} dari ${PURA.length} pura ditemukan` : `${PURA.length} pura di Kota Semarang`;
-    };
-    renderPura("");
-    let tCari;
-    $("#cari-pura").addEventListener("input", e => { clearTimeout(tCari); tCari = setTimeout(() => renderPura(e.target.value), 120); });
-  }
-
   /* ---------- Kalender ---------- */
   function initKalender() {
     const jenisAda = Object.keys(JENIS).filter(k => AGENDA.some(e => e.jenis === k));
     $("#filter-jenis").innerHTML = [`<label class="chip"><input type="radio" name="jenis" value="semua" checked><span>Semua</span></label>`]
       .concat(jenisAda.map(k => `<label class="chip"><input type="radio" name="jenis" value="${k}"><span><i style="background:${JENIS[k].warna}" aria-hidden="true"></i>${JENIS[k].label}</span></label>`)).join("");
     $("#legenda").innerHTML = jenisAda.map(k => `<span><i style="background:${JENIS[k].warna}" aria-hidden="true"></i>${JENIS[k].label}</span>`).join("");
-
-    // Filter pura hanya tampil bila ada agenda khusus pura tertentu.
-    const adaAgendaPura = AGENDA.some(e => e.pura && e.pura !== "semua");
-    if (adaAgendaPura) {
-      $("#wrap-filter-pura").hidden = false;
-      $("#cal-controls").classList.add("with-pura");
-      $("#filter-pura").innerHTML = `<option value="semua">Semua pura</option>` + PURA.map(p => `<option value="${esc(p.id)}">${esc(p.nama)}</option>`).join("");
-    }
 
     const isiPilihanBulan = () => {
       const lewat = $("#tampil-lewat").checked;
@@ -121,44 +84,23 @@
       sel.value = bulan.includes(lama) ? lama : "semua";
     };
 
-    const icsFile = e => {
-      const d = e._d, n = new Date(d); n.setDate(n.getDate() + 1);
-      const ymd = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}`;
-      const t = s => String(s || "").replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
-      const p = puraById(e.pura);
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pura Agung Giri Natha//Kalender//ID", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-        `UID:${ymd(d)}-${e._i}@puragirinatha`, `DTSTAMP:${ymd(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(n)}`,
-        `SUMMARY:${t(e.judul)}`, `DESCRIPTION:${t([e.waktu, e.keterangan].filter(Boolean).join(" — "))}`,
-        `LOCATION:${t(p ? p.nama + ", Semarang" : "Pura Agung Giri Natha, Semarang")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-      a.download = `${e.tanggal}-${String(e.judul).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "agenda"}.ics`;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    };
-
     const renderKalender = () => {
       const jenis = ($("input[name=jenis]:checked") || {}).value || "semua";
-      const pura = adaAgendaPura ? $("#filter-pura").value : "semua";
       const bulan = $("#filter-bulan").value;
       const lewat = $("#tampil-lewat").checked;
       const list = AGENDA.filter(e =>
         (jenis === "semua" || e.jenis === jenis) &&
-        (pura === "semua" || e.pura === pura || e.pura === "semua") &&
         (bulan === "semua" || kunciBulan(e._d) === bulan) &&
         (lewat || e._d >= hariIni));
       const grup = new Map();
       list.forEach(e => { const k = kunciBulan(e._d); if (!grup.has(k)) grup.set(k, []); grup.get(k).push(e); });
-      const halamanIni = location.href.split("#")[0];
 
       $("#daftar-agenda").innerHTML = list.length ? [...grup].map(([k, items]) => `
         <section class="cal-month" aria-label="${judulBulan(k)}">
           <h2>${judulBulan(k)}<small>${items.length} agenda</small></h2>
           <ul class="events">${items.map(e => {
             const j = JENIS[e.jenis] || { label: e.jenis || "Agenda", warna: "#c9a227" };
-            const p = e.pura === "semua" ? "Semua pura" : (puraById(e.pura) || {}).nama || e.pura;
             const lalu = e._d < hariIni, kini = +e._d === +hariIni;
-            const share = `https://wa.me/?text=${encodeURIComponent(`${e.judul} — ${fPanjang.format(e._d)}. Info: ${halamanIni}`)}`;
             return `<li class="event${lalu ? " past" : ""}${kini ? " today" : ""}" style="--c:${j.warna}">
               <div class="date-box" aria-hidden="true"><span>${fHari.format(e._d)}</span><b>${e._d.getDate()}</b><span>${fBlnPendek.format(e._d)}</span></div>
               <div>
@@ -166,16 +108,11 @@
                 <p class="visually-hidden">${fPanjang.format(e._d)}</p>
                 <div class="meta">
                   <span class="badge type">${esc(j.label)}</span>
-                  <span class="badge">${esc(p)}</span>
                   ${kini ? `<span class="badge" style="background:var(--gold-soft)">Hari ini</span>` : ""}
                   ${lalu ? `<span class="badge">Sudah lewat</span>` : ""}
                 </div>
                 ${!isEmpty(e.waktu) ? `<p>Pukul ${esc(e.waktu)}</p>` : ""}
                 ${!isEmpty(e.keterangan) ? `<p>${esc(e.keterangan)}</p>` : ""}
-                <div class="ev-actions">
-                  ${!lalu ? `<button type="button" data-ics="${e._i}">Simpan ke kalender ponsel</button>` : ""}
-                  <a href="${share}" target="_blank" rel="noopener noreferrer">Bagikan melalui WhatsApp<span class="visually-hidden"> (tab baru)</span></a>
-                </div>
               </div>
             </li>`; }).join("")}</ul></section>`).join("")
         : `<p class="empty">Tidak ada agenda untuk pilihan ini. Silakan ubah jenis atau bulan${lewat ? "" : ", atau centang “Tampilkan agenda yang sudah lewat”"}.</p>`;
@@ -183,13 +120,8 @@
     };
 
     $("#filter-jenis").addEventListener("change", renderKalender);
-    $("#filter-pura").addEventListener("change", renderKalender);
     $("#filter-bulan").addEventListener("change", renderKalender);
     $("#tampil-lewat").addEventListener("change", () => { isiPilihanBulan(); renderKalender(); });
-    $("#daftar-agenda").addEventListener("click", e => {
-      const b = e.target.closest("[data-ics]");
-      if (b) icsFile(AGENDA.find(x => x._i === +b.dataset.ics));
-    });
     isiPilihanBulan();
     renderKalender();
   }
@@ -317,7 +249,6 @@
     }
   }
 
-  if ($("#daftar-pura")) initDirektori();
   if ($("#daftar-agenda")) initKalender();
   if ($("#agenda-terdekat")) initAgendaTerdekat();
   if ($("#peta")) initLokasi();

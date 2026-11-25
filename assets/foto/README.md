@@ -10,7 +10,7 @@ Aturan (lihat CLAUDE.md):
 
 | Nama file | Tampil di |
 |---|---|
-| hero.webp | Latar banner semua halaman (isi `fotoHero` di `assets/data.js`) |
+| hero.webp | Latar banner semua halaman (isi `fotoHero` di `js/data.js`) |
 | keunikan-arsitektur.webp | tentang.html, Keunikan: Arsitektur bergaya Bali |
 | keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian |
 | keunikan-toleransi.webp | tentang.html, Keunikan: Ruang toleransi |
@@ -25,8 +25,3 @@ Aturan (lihat CLAUDE.md):
 | kegiatan-yoga.webp | tentang.html, Kegiatan: Yoga & kegiatan sosial |
 | panduan-pakaian.webp | panduan.html, Aturan Berpakaian |
 | panduan-akses.webp | panduan.html, Akses & Aksesibilitas |
-| pura-giri-natha.webp | direktori.html (nama file diatur di `assets/data.js`) |
-| pura-amertha-sari.webp | direktori.html |
-| pura-widya-saraswati.webp | direktori.html |
-| pura-satya-dharma.webp | direktori.html |
-| pura-buana-mandala.webp | direktori.html |
