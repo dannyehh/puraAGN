@@ -7,7 +7,7 @@
 const CONFIG = {
   // Foto latar bagian atas (opsional). Kosongkan "" untuk memakai ilustrasi.
   // Contoh: "assets/foto/hero.webp"
-  fotoHero: "",
+  fotoHero: "assets/foto/hero.webp",
 
   kontak: {
     alamat: "Jalan Sumbing No. 12, Kelurahan Bendungan, Kecamatan Gajahmungkur, Kota Semarang, Jawa Tengah",

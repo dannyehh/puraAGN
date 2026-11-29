@@ -29,7 +29,7 @@
   if (!isEmpty(CFG.fotoHero)) {
     $$(".hero, .page-hero").forEach(el => {
       el.classList.add("has-photo");
-      el.style.backgroundImage = `linear-gradient(160deg,rgba(74,17,25,.92),rgba(122,31,43,.78) 55%,rgba(143,58,29,.7)),url("${encodeURI(CFG.fotoHero)}")`;
+      el.style.backgroundImage = `linear-gradient(160deg,rgba(74,17,25,.88),rgba(122,31,43,.72) 55%,rgba(74,17,25,.8)),url("${encodeURI(CFG.fotoHero)}")`;
     });
   }
 

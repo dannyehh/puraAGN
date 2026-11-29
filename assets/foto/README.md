@@ -8,20 +8,25 @@ Aturan (lihat CLAUDE.md):
 - Format WebP, sekitar 1200×800 px (rasio 3:2), usahakan < 200 KB.
 - Setelah memasang foto, cek teks `alt` di HTML agar sesuai isi foto.
 
-| Nama file | Tampil di |
-|---|---|
-| hero.webp | Latar banner semua halaman (isi `fotoHero` di `pengaturan.js`) |
-| keunikan-arsitektur.webp | tentang.html, Keunikan: Arsitektur bergaya Bali |
-| keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian |
-| keunikan-toleransi.webp | tentang.html, Keunikan: Ruang toleransi |
-| fasilitas-parkir.webp | tentang.html, Fasilitas: Parkir & toilet |
-| fasilitas-kamen.webp | tentang.html, Fasilitas: Kamen & selendang |
-| fasilitas-kantin.webp | tentang.html, Fasilitas: Kantin kuliner Bali |
-| fasilitas-perpustakaan.webp | tentang.html, Fasilitas: Perpustakaan Brahmavidya |
-| fasilitas-aula.webp | tentang.html, Fasilitas: Aula serbaguna |
-| fasilitas-phdi.webp | tentang.html, Fasilitas: Sekretariat PHDI |
-| kegiatan-hari-raya.webp | tentang.html, Kegiatan: Persembahyangan & hari raya |
-| kegiatan-seni.webp | tentang.html, Kegiatan: Seni & budaya |
-| kegiatan-yoga.webp | tentang.html, Kegiatan: Yoga & kegiatan sosial |
-| panduan-pakaian.webp | panduan.html, Aturan Berpakaian |
-| panduan-akses.webp | panduan.html, Akses & Aksesibilitas |
+| Nama file | Tampil di | Status |
+|---|---|---|
+| hero.webp | Latar banner semua halaman (`fotoHero` di `pengaturan.js`) | ✅ |
+| keunikan-arsitektur.webp | tentang.html, Keunikan: Arsitektur | ✅ |
+| sejarah-peresmian.webp | sejarah.html, kartu April 2004 (prasasti peresmian) | ✅ |
+| panduan-masuk.webp | panduan.html, Tata Cara Memasuki | ✅ |
+| galeri-*.webp (8 foto) | tentang.html, bagian Galeri | ✅ |
+| keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian | belum |
+| keunikan-toleransi.webp | tentang.html, Keunikan: Ruang toleransi | belum |
+| fasilitas-parkir.webp | tentang.html, Fasilitas: Parkir & toilet | belum |
+| fasilitas-kamen.webp | tentang.html, Fasilitas: Kamen & selendang | belum |
+| fasilitas-kantin.webp | tentang.html, Fasilitas: Kantin | belum |
+| fasilitas-perpustakaan.webp | tentang.html, Fasilitas: Perpustakaan | belum |
+| fasilitas-aula.webp | tentang.html, Fasilitas: Aula | belum |
+| fasilitas-phdi.webp | tentang.html, Fasilitas: Sekretariat PHDI | belum |
+| kegiatan-hari-raya.webp | tentang.html, Kegiatan: hari raya | belum |
+| kegiatan-seni.webp | tentang.html, Kegiatan: seni & budaya | belum |
+| kegiatan-yoga.webp | tentang.html, Kegiatan: yoga & sosial | belum |
+| panduan-pakaian.webp | panduan.html, Aturan Berpakaian | belum |
+| panduan-akses.webp | panduan.html, Akses & Aksesibilitas | belum |
+
+Galeri: untuk menambah foto, tambahkan satu baris `<figure class="galeri-item">` di bagian Galeri pada tentang.html.
