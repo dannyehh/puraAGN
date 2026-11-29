@@ -14,8 +14,10 @@ Aturan (lihat CLAUDE.md):
 | keunikan-arsitektur.webp | tentang.html, Keunikan: Arsitektur | ✅ |
 | sejarah-peresmian.webp | sejarah.html, kartu April 2004 (prasasti peresmian) | ✅ |
 | panduan-masuk.webp | panduan.html, Tata Cara Memasuki | ✅ |
-| galeri-*.webp (8 foto) | tentang.html, bagian Galeri | ✅ |
-| keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian | belum |
+| panduan-etika.webp | panduan.html, Etika (papan aturan resmi pengelola) | ✅ |
+| galeri-*.webp (10 foto) | tentang.html, bagian Galeri | ✅ |
+| lokasi-gerbang-masuk.webp | lokasi.html, di atas daftar alamat | ✅ |
+| keunikan-ketinggian.webp | tentang.html, Keunikan: Ketenangan di ketinggian | ✅ |
 | keunikan-toleransi.webp | tentang.html, Keunikan: Ruang toleransi | belum |
 | fasilitas-parkir.webp | tentang.html, Fasilitas: Parkir & toilet | belum |
 | fasilitas-kamen.webp | tentang.html, Fasilitas: Kamen & selendang | belum |
@@ -26,7 +28,9 @@ Aturan (lihat CLAUDE.md):
 | kegiatan-hari-raya.webp | tentang.html, Kegiatan: hari raya | belum |
 | kegiatan-seni.webp | tentang.html, Kegiatan: seni & budaya | belum |
 | kegiatan-yoga.webp | tentang.html, Kegiatan: yoga & sosial | belum |
-| panduan-pakaian.webp | panduan.html, Aturan Berpakaian | belum |
-| panduan-akses.webp | panduan.html, Akses & Aksesibilitas | belum |
+| panduan-pakaian.webp | panduan.html, Aturan Berpakaian (contoh orang memakai kain/selendang, tanpa wajah umat yang sembahyang) | belum |
+| panduan-akses.webp | panduan.html, Akses & Aksesibilitas (sementara: gapura masuk) | ✅ |
 
 Galeri: untuk menambah foto, tambahkan satu baris `<figure class="galeri-item">` di bagian Galeri pada tentang.html.
+
+Jangan memakai foto dengan watermark/logo pihak lain (misalnya hotel atau media): itu bukan foto milik tim.
